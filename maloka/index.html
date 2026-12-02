@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى ملوكا ❤️</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            font-family: Tahoma, Arial, sans-serif;
+            background: linear-gradient(145deg, #ffdae8, #fff0f5, #ffc4d8);
+            color: #8e244b;
+            text-align: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 680px;
+            margin: auto;
+            padding: 38px 16px;
+        }
+        
+        h1 {
+            font-size: 34px;
+            color: #c52d65;
+        }
+        
+        h2 {
+            color: #c52d65;
+        }
+        
+        p {
+            line-height: 2.05;
+            font-size: 17px;
+        }
+        
+        .heart {
+            font-size: 62px;
+            animation: beat 1s infinite;
+        }
+        
+        @keyframes beat {
+            50% {
+                transform: scale(1.16);
+            }
+        }
+        
+        .card {
+            background: #ffffffdf;
+            border-radius: 25px;
+            padding: 25px 19px;
+            margin: 22px 0;
+            box-shadow: 0 10px 35px #bd537b30;
+        }
+        
+        button {
+            background: #d83c76;
+            color: white;
+            border: 0;
+            padding: 14px 23px;
+            border-radius: 30px;
+            font-size: 17px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        
+        button:hover {
+            background: #b9235c;
+        }
+        
+        #letter,
+        #surprise {
+            display: none;
+        }
+        
+        .date {
+            background: #fff0f5;
+            padding: 14px;
+            border-radius: 18px;
+            margin: 12px 0;
+        }
+        
+        .small {
+            font-size: 13px;
+            color: #b75a7d;
+        }
+        
+        .floating {
+            position: fixed;
+            bottom: -30px;
+            animation: up 6s linear forwards;
+            pointer-events: none;
+        }
+        
+        @keyframes up {
+            to {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        audio {
+            width: 100%;
+            margin-top: 12px;
+        }
+        /* شاشة الباسورد */
+        
+        #loginScreen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: linear-gradient(145deg, #ffdae8, #fff0f5, #ffc4d8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .login-box {
+            background: #ffffffed;
+            padding: 35px 22px;
+            border-radius: 25px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 10px 35px #bd537b40;
+        }
+        
+        .login-box input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #f5b4cd;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 22px;
+            margin: 15px 0;
+            outline: none;
+        }
+        
+        #error {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- شاشة كلمة المرور -->
+    <div id="loginScreen">
+        <div class="login-box">
+            <div class="heart">🔐❤️</div>
+            <h1>أهلاً يا ملوكا</h1>
+            <p>فيه مفاجأة مخصوص ليكي 🥹</p>
+            <p>اكتبي الباسورد عشان تدخلي يا روح قلبي</p>
+
+            <input type="password" id="pass" placeholder="اكتبي الباسورد" inputmode="numeric" onkeydown="if(event.key==='Enter') checkPassword()">
+
+            <button onclick="checkPassword()">دخول يا ملوكا ❤️</button>
+            <p id="error"></p>
+        </div>
+    </div>
+
+    <!-- محتوى الموقع -->
+    <div class="container" id="mainContent" style="display:none">
+
+        <div class="heart">❤️</div>
+        <h1>الي روح قلبي</h1>
+        <p>يا أحلى ملوكا في الدنيا 🥹❤️</p>
+        <p>فيه كلام كتير جوايا وعايز أقولهولك...</p>
+
+        <div class="card">
+            <h2>رسالة مخصوص ليكي 💌</h2>
+            <p>سمي الله و ادخل ياكوتش قلبي</p>
+            <button onclick="openLetter()">افتحي رسالتك يا ملوكا 💗</button>
+        </div>
+
+        <div class="card" id="letter">
+            <h2>حبيبتي ملك ❤️</h2>
+            <p style="text-align:right">
+                مساء الخير<br><br> عدا علينا كده شهر متخانقين ومش هيطول عن كده خلاص خدنا البريك وكفاية لغاية كده نرجع تاني بقى. عارف إنك مقفولة مني بس والله العظيم غصب عني، وعلى قد ما بقدر أغير من نفسي عشانك بعمل كده.<br><br> ومش عايز أعاتب ولا أتكلم
+                في حاجات فاتت، كل اللي عايزك تعرفي وانتي كده كده عارفاه إني بحبك وبموت فيكي ومش عايز أضيعك من إيدي. والدنيا كلها في كفة وانتي في كفة تاني لوحدك، انتي عندي بالدنيا واللي فيها والله.<br><br> أنا مش وحش وانتي عارفة إني مش وحش، هي بتهب مني
+                ساعات بس بكلمة منك ممكن تهديني وتخليني أنسى أي حاجة. متستخسريش دا فيا وفيكي، أنا بحبك وشاريكي وبعشق ميتين أمك كمان 😂❤️<br><br> وخلاص عدا شهر على زعلنا وعملنا ريفريش نرجع بقى لوجع الدماغ تاني يا أحلى كوتش في الدنيا.<br><br>
+                <b>{وحشتيني} 🫂♥️</b>
+            </p>
+
+            <div class="heart">💗</div>
+            <h2>بتمني والله 🎵</h2>
+            <p>شغّل يقلبي❤️</p>
+
+            <audio id="song" controls preload="metadata">
+            <source src="song.mp3" type="audio/mpeg">
+            متصفحك لا يدعم تشغيل الصوت.
+        </audio>
+
+            <br>
+            <button onclick="showSurprise()">لسه فيه حاجة كمان 🥹</button>
+        </div>
+
+        <div class="card" id="surprise">
+            <h2>ذكرياتنا ❤️</h2>
+
+            <div class="date">
+                <h3>📅 أول مقابلة</h3>
+                <h2>23 / 12 / 2024</h2>
+                <p>اليوم اللي بدأ فيه أجمل جزء من حياتي ❤️</p>
+            </div>
+
+            <div class="date">
+                <h3>🎂 عيد ميلاد ملك</h3>
+                <h2>29 / 10</h2>
+                <p>كل سنة وانتي أجمل حاجة في حياتي يا لوكا جت متاخر بس ربنا يعمل اناكنت هعملك ايه ف عيلاد ميلادك بس هعوضهالك</p>
+            </div>
+
+            <div class="heart">❤️</div>
+            <h1>بحبك يا ملوكا</h1>
+            <p>من أكتر شخص بيحبك في الدنيا، وعايز يكمل عمره معاكي ❤️</p>
+        </div>
+
+        <p class="small">Made with love ❤️ Just for Maloka</p>
+    </div>
+
+    <script>
+        // الباسورد
+        const correctPassword = "2910";
+
+        function checkPassword() {
+            const enteredPassword = document.getElementById("pass").value;
+
+            if (enteredPassword === correctPassword) {
+                document.getElementById("loginScreen").style.display = "none";
+                document.getElementById("mainContent").style.display = "block";
+                sessionStorage.setItem("loggedIn", "true");
+                hearts();
+            } else {
+                document.getElementById("error").textContent =
+                    "الباسورد غلط يا ملوكا، جربي تاني ❤️";
+            }
+        }
+
+        // فتح الموقع لو تم تسجيل الدخول في نفس الجلسة
+        if (sessionStorage.getItem("loggedIn") === "true") {
+            document.getElementById("loginScreen").style.display = "none";
+            document.getElementById("mainContent").style.display = "block";
+        }
+
+        function openLetter() {
+            document.getElementById("letter").style.display = "block";
+            document.getElementById("letter").scrollIntoView({
+                behavior: "smooth"
+            });
+            hearts();
+        }
+
+        function showSurprise() {
+            document.getElementById("surprise").style.display = "block";
+            document.getElementById("surprise").scrollIntoView({
+                behavior: "smooth"
+            });
+            hearts();
+        }
+
+        function hearts() {
+            for (let i = 0; i < 22; i++) {
+                let h = document.createElement("div");
+                h.className = "floating";
+                h.innerHTML = ["❤️", "💕", "💗", "💖", "💘"][
+                    Math.floor(Math.random() * 5)
+                ];
+                h.style.left = Math.random() * 100 + "vw";
+                h.style.fontSize = (20 + Math.random() * 25) + "px";
+                h.style.animationDuration = (3 + Math.random() * 4) + "s";
+                document.body.appendChild(h);
+                setTimeout(() => h.remove(), 7000);
+            }
+        }
+    </script>
+
+</body>
+
+</html>
